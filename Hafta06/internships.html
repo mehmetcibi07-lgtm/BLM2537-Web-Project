@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güncel İmkanlar - Staj Bul</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <img src="logo2.png" alt="Staj Bul Logo">
+            <h1>Staj Bul</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="main.html">Ana Sayfa</a></li>
+                <li><a href="internships.html" class="aktif">Güncel İmkanlar</a></li>
+                <li><a href="info.html">Bilgilerinizi Girin</a></li>
+            </ul>
+        </nav>
+        
+        <button type="button" id="tema">🌙 Karanlık</button>
+    </header>
+
+    <main>
+        <!-- HAFTA 6: profilde engelli "Evet" ise JS bu bandı görünür yapar -->
+        <div id="engelli-bandi" class="engelli-bandi gizli">
+            <span class="bant-ikon">♿</span>
+            <div>
+                <strong>Size özel liste gösteriliyor</strong>
+                <p>Profilinize göre yalnızca engelli adaylara kontenjan ayıran veya uzaktan çalışılabilen erişilebilir ilanlar listeleniyor. Değiştirmek için <a href="info.html">profilinizi güncelleyin</a>.</p>
+            </div>
+        </div>
+
+        <h2 id="liste-basligi">Açık Başvurular</h2>
+
+        <!-- HAFTA 6: photo1 ile küçük tanıtım kartı -->
+        <div class="tanitim-kart kucuk">
+            <img src="photo1.webp" alt="Mühendisler bir prototip üzerinde çalışıyor">
+            <p>İlanları takip et, başvuru durumunu buradan güncelle. Bulamadığın bir ilanı kendin ekleyip <strong>tek ekrandan</strong> yönetebilirsin.</p>
+        </div>
+
+        <!-- kac ilan takipte sayaci -->
+        <div class="sayac-paneli">
+            Takip Ettiğim İlanlar: <strong id="takip-sayisi">0</strong>
+        </div>
+
+        <div id="uygunluk-ozeti" class="bilgi-kutu"></div>
+
+        <!-- HAFTA 6: CREATE - açılır kapanır yeni ilan paneli -->
+        <button type="button" id="panel-ac">+ Yeni İlan / Başvuru Ekle</button>
+
+        <div id="ekle-paneli" class="ekle-paneli gizli">
+            <h3>Yeni İlan Ekle</h3>
+            <form id="ilanFormu" novalidate>
+                <div class="form-kutulari">
+                    <div>
+                        <label for="yeni-sirket">Şirket</label>
+                        <input type="text" id="yeni-sirket" placeholder="Örn: HAVELSAN">
+                        <small id="yeniSirketHata" class="hata-mesaji gizli">Şirket adı boş olamaz.</small>
+                    </div>
+                    <div>
+                        <label for="yeni-tur">İlan Türü</label>
+                        <select id="yeni-tur">
+                            <option value="Staj">Staj</option>
+                            <option value="Aday Mühendislik">Aday Mühendislik</option>
+                            <option value="Yarı Zamanlı">Yarı Zamanlı</option>
+                            <option value="Uzaktan Staj">Uzaktan Staj</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="yeni-alan">Alan / Bölüm</label>
+                        <input type="text" id="yeni-alan" placeholder="Örn: Gömülü Yazılım">
+                        <small id="yeniAlanHata" class="hata-mesaji gizli">Alan boş olamaz.</small>
+                    </div>
+                    <div>
+                        <label for="yeni-calisma">Çalışma Şekli</label>
+                        <select id="yeni-calisma">
+                            <option value="Yerinde">Yerinde</option>
+                            <option value="Hibrit">Hibrit</option>
+                            <option value="Uzaktan">Uzaktan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="yeni-il">İl</label>
+                        <select id="yeni-il"></select>
+                        <small id="yeniIlHata" class="hata-mesaji gizli">İl ve ilçe seçin.</small>
+                    </div>
+                    <div>
+                        <label for="yeni-ilce">İlçe</label>
+                        <select id="yeni-ilce"></select>
+                    </div>
+                    <div>
+                        <label for="yeni-kontenjan">Kontenjan</label>
+                        <input type="number" id="yeni-kontenjan" min="1" placeholder="Örn: 50">
+                        <small id="yeniKontenjanHata" class="hata-mesaji gizli">En az 1 olmalı.</small>
+                    </div>
+                    <div>
+                        <label for="yeni-gano">Minimum GANO</label>
+                        <input type="number" id="yeni-gano" min="0" max="4" step="0.01" placeholder="Örn: 2.50">
+                        <small id="yeniGanoHata" class="hata-mesaji gizli">0.00 - 4.00 arası olmalı.</small>
+                    </div>
+                    <div>
+                        <label for="yeni-dil">Minimum İngilizce</label>
+                        <select id="yeni-dil">
+                            <option value="" disabled selected>Seviye seçin</option>
+                            <option value="B1">B1</option>
+                            <option value="B2">B2</option>
+                            <option value="C1">C1</option>
+                        </select>
+                        <small id="yeniDilHata" class="hata-mesaji gizli">Dil seviyesi seçin.</small>
+                    </div>
+                    <div>
+                        <label for="yeni-engelli">Engelli Kontenjanı</label>
+                        <input type="number" id="yeni-engelli" min="0" placeholder="Yoksa 0">
+                        <small id="yeniEngelliHata" class="hata-mesaji gizli">0 ile kontenjan arasında olmalı.</small>
+                    </div>
+                </div>
+
+                <div class="buton-grup">
+                    <button type="submit">İlanı Ekle</button>
+                </div>
+                <p id="ekle-bildirim" class="ekle-bildirim gizli"></p>
+            </form>
+        </div>
+
+        <div class="tablo-kutu">
+        <table>
+            <caption>Aralık 2026 İlanları</caption>
+            <thead>
+                <tr>
+                    <th>Şirket</th>
+                    <th>Alan / Bölüm</th>
+                    <th>Konum</th>
+                    <th>Kontenjan</th>
+                    <th>Güncel Başvuru</th>
+                    <th>Şartlar</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <!-- HAFTA 6: satırlar artık burada sabit DEĞİL, app.js "ilanlar" dizisinden basıyor -->
+            <tbody id="ilan-govdesi"></tbody>
+        </table>
+        </div>
+
+        <!-- HAFTA 6: UPDATE + DELETE - takip listesi ve başvuru durumları -->
+        <h2 class="ara-baslik">Başvuru Takip Listem</h2>
+        <div class="tablo-kutu">
+        <table>
+            <thead>
+                <tr>
+                    <th>İlan</th>
+                    <th>Durum</th>
+                    <th>Durumu Güncelle</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody id="takip-govdesi"></tbody>
+        </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Staj Bul App &middot; Tüm hakları saklıdır</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

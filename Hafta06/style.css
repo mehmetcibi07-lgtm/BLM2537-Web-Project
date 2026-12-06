@@ -1,0 +1,746 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --ana-renk: #14213D;
+    --vurgu-renk: #FCA311;
+    --baglanti-renk: #1D7066;
+    --zemin: #F2F4F7;
+    --metin: #1F2937;
+    --kenar: #D0D5DD;
+    --kutu: #FFFFFF;      /* HAFTA 5: beyaz kutuların rengi (karanlık modda değişecek) */
+    --hafif: #F8FAFC;     /* HAFTA 5: açık gri alanlar */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--metin);
+    background-color: var(--zemin);
+}
+
+/* ÜST ÇUBUK (HEADER) - float yerine derste gördüğümüz flexbox */
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--ana-renk);
+    padding: 14px 28px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header img {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+}
+
+header h1 {
+    font-size: 1.3rem;
+    color: #FFFFFF;
+}
+
+/* Menü */
+nav {
+    margin-left: auto;   /* menüyü sağa yaslar */
+}
+
+nav ul {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 7px 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.aktif {
+    background-color: var(--vurgu-renk);
+    color: #14213D;
+    font-weight: bold;
+}
+
+/* HAFTA 5: karanlık mod düğmesi */
+#tema {
+    padding: 7px 14px;
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-weight: normal;
+}
+
+#tema:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+main {
+    max-width: 880px;
+    margin: 32px auto;
+    padding: 28px 32px;
+    background-color: var(--kutu);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    color: var(--ana-renk);
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--zemin);
+    padding-bottom: 8px;
+}
+
+a {
+    color: var(--baglanti-renk);
+}
+
+.banner-img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+
+/* Bilgi Kutusu / Vurgulu Alan */
+.bilgi-kutu {
+    background-color: var(--hafif);
+    border-left: 4px solid var(--vurgu-renk);
+    color: var(--metin);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+
+/* Listeler */
+ul.liste {
+    margin-left: 20px;
+    margin-top: 10px;
+    line-height: 1.8;
+}
+
+
+
+/*TABLO STİLLERİ*/
+.tablo-kutu {
+    overflow-x: auto;   /* telefonda tablo sığmazsa yana kaydırılır */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+caption {
+    text-align: left;
+    font-weight: bold;
+    font-size: 1.05rem;
+    color: var(--ana-renk);
+    margin-bottom: 10px;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--kenar);
+}
+
+th {
+    background-color: #14213D;
+    color: #FFFFFF;
+    font-size: 0.95rem;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--hafif);
+}
+
+/* Tablo satırına gelindiğinde satır göstergesi */
+tbody tr:hover {
+    background-color: var(--zemin);
+}
+
+/* Kontenjan ve sayı sütunları için rozet efekti */
+.rozet {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    background-color: #E2E8F0;
+    color: #14213D;
+    border-radius: 12px;
+}
+
+/* HAFTA 5: ilan şartları ve uygunluk yazısı */
+.sart {
+    display: block;
+    white-space: nowrap;   /* "GANO 2.50+ · B2" tek satırda kalsın */
+    font-size: 0.85rem;
+    color: var(--metin);
+    opacity: 0.8;
+}
+
+.uygunluk {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.uygun {
+    color: #10B981;
+}
+
+.uygun-degil {
+    color: #DC2626;
+}
+
+
+/* FORM ALANLARI */
+.form-satir {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--metin);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    max-width: 420px;
+    padding: 9px 12px;
+    border: 1px solid var(--kenar);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--metin);
+    background-color: var(--hafif);
+    transition: 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--vurgu-renk);
+    box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.2);
+}
+
+.secenek-grup {
+    margin-top: 6px;
+}
+
+.secenek-grup label {
+    display: inline-block;
+    font-weight: normal;
+    margin-right: 14px;
+    cursor: pointer;
+}
+
+button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--vurgu-renk);
+    color: #14213D;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #14213D;
+    color: #FFFFFF;
+}
+
+/* HAFTA 5: Kaydet + Temizle düğmeleri yan yana */
+.buton-grup {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-ikincil {
+    background-color: transparent;
+    color: var(--metin);
+    border: 1px solid var(--kenar);
+}
+
+footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6B7280;
+    margin: 32px 0 20px 0;
+}
+
+/* form gonderilince altta cikan profil kutusu */
+.ozet-kart {
+    margin-top: 24px;
+    padding: 20px;
+    background-color: var(--hafif);
+    border: 2px solid var(--vurgu-renk);
+    border-radius: 8px;
+}
+
+.ozet-kart h3 {
+    color: var(--ana-renk);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.ozet-kart p {
+    margin: 4px 0;
+}
+
+/* ilanlar sayfasindaki takip sayacı kutusu */
+.sayac-paneli {
+    background-color: #14213D;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}
+
+/* tablodaki takip butonlari */
+.btn-takip {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    background-color: #14213D;
+    color: white;
+    border: 1px solid var(--kenar);
+}
+
+.btn-takip:hover {
+    background-color: var(--vurgu-renk);
+    color: #14213D;
+}
+
+/* tiklaninca bu classi veriyor yesil olsun diye */
+.btn-takip.takipte {
+    background-color: #10B981;
+    color: white;
+}
+
+
+
+/* 4. Hafta formların doğrulanması */
+
+.hata {
+    border-color: #B42318 !important;
+    background-color: #FDECEC !important;
+}
+
+.hata-mesaji {
+    display: block;
+    color: #DC2626;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.gizli {
+    display: none;
+}
+
+/* bilgi kartlari */
+.ozellik-kartlari {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.ozellik-kart {
+    flex: 1;
+    min-width: 200px;
+    background-color: var(--hafif);
+    border: 1px solid var(--kenar);
+    border-radius: 8px;
+    padding: 15px;
+    transition: 0.2s; /* hareket yumuşatıcı */
+}
+
+.ozellik-kart:hover {
+    border-color: var(--baglanti-renk);
+    transform: translateY(-4px); /* hareket yumuşatıcı */
+}
+
+.ozellik-kart h3 {
+    color: var(--baglanti-renk);
+}
+
+.ozellik-kart p {
+    font-size: 14px;
+}
+
+
+/* ---------- Telefon görünümü (medya sorgusu) ---------- */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+
+    nav {
+        margin-left: 0;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+    }
+
+    main {
+        margin: 12px;
+        padding: 16px;
+    }
+
+    .buton-grup {
+        flex-direction: column;
+    }
+}
+
+
+/* ---------- HAFTA 5: Karanlık mod ----------
+   body'ye "karanlik" sınıfı eklenince sadece değişkenlerin
+   değerleri değişiyor, geri kalan her şey kendiliğinden uyuyor. */
+body.karanlik {
+    --zemin: #0B1324;
+    --metin: #E5E7EB;
+    --ana-renk: #FCA311;
+    --kenar: #3B4A6B;
+    --kutu: #14213D;
+    --hafif: #1B2A4A;
+    --baglanti-renk: #5EC4B6;
+}
+
+body.karanlik header {
+    background-color: #0B1324;
+}
+
+body.karanlik th,
+body.karanlik .sayac-paneli {
+    background-color: #0B1324;
+}
+
+
+/* =========================================================
+   HAFTA 6: Dinamik tablo (CRUD), profil rozetleri ve yeni alanlar
+   Renkler yine değişkenlerden geliyor, karanlık mod kendiliğinden uyuyor
+   ========================================================= */
+
+/* il / ilçe kutuları yan yana (flexbox) */
+.ikili-satir {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.yarim {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* Teknofest / TÜBİTAK / Engelli soru kutuları */
+.soru-kutu {
+    background-color: var(--hafif);
+    border: 1px solid var(--kenar);
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+/* "Evet" seçilince açılan alan */
+.acilir-alan {
+    margin-top: 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--vurgu-renk);
+}
+
+.ipucu {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+/* Profil özet kartındaki rozetler */
+.rozet-satiri {
+    margin-bottom: 10px;
+}
+
+.basari-rozet {
+    display: inline-block;
+    padding: 4px 12px;
+    margin: 0 6px 6px 0;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.rozet-teknofest {
+    background-color: #FCA311;
+    color: #14213D;
+}
+
+.rozet-tubitak {
+    background-color: #1D4ED8;
+}
+
+.rozet-engelli {
+    background-color: #1D7066;
+}
+
+
+/* ---------- İlanlar sayfası ---------- */
+
+/* engelli modu bilgilendirme bandı */
+.engelli-bandi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background-color: #1D7066;
+    color: #FFFFFF;
+}
+
+/* .gizli sınıfı display: flex'i ezsin diye */
+.engelli-bandi.gizli {
+    display: none;
+}
+
+.bant-ikon {
+    font-size: 2rem;
+}
+
+.engelli-bandi p {
+    font-size: 0.9rem;
+}
+
+.engelli-bandi a {
+    color: #FCA311;
+    font-weight: bold;
+}
+
+/* photo1 tanıtım kartı (resim solda, yazı sağda) */
+.tanitim-kart {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background-color: var(--hafif);
+    border: 1px solid var(--kenar);
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.tanitim-kart img {
+    width: 45%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px 0 0 10px;
+}
+
+.tanitim-yazi {
+    padding: 16px 20px 16px 0;
+}
+
+.tanitim-kart h3 {
+    color: var(--ana-renk);
+    margin-bottom: 8px;
+}
+
+.tanitim-kart p {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+/* ilanlar sayfasındaki küçük versiyonu */
+.tanitim-kart.kucuk img {
+    width: 140px;
+    height: 90px;
+}
+
+.tanitim-kart.kucuk p {
+    margin: 0;
+    padding-right: 16px;
+}
+
+.link-buton {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 6px;
+    background-color: var(--vurgu-renk);
+    color: #14213D;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.link-buton:hover {
+    background-color: #14213D;
+    color: #FFFFFF;
+}
+
+/* açılır kapanır ekleme paneli */
+#panel-ac {
+    margin-bottom: 12px;
+}
+
+.ekle-paneli {
+    background-color: var(--hafif);
+    border: 2px dashed var(--vurgu-renk);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+}
+
+.ekle-paneli h3 {
+    color: var(--ana-renk);
+    margin-bottom: 12px;
+}
+
+/* form kutuları yan yana ikişer ikişer (flexbox + flex-wrap) */
+.form-kutulari {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    margin-bottom: 14px;
+}
+
+.form-kutulari div {
+    width: 47%;
+}
+
+.ekle-bildirim {
+    margin-top: 10px;
+    color: #10B981;
+    font-weight: bold;
+}
+
+/* tablo içi küçük yazılar ve etiketler */
+.ilce-yazi {
+    display: block;
+    font-size: 0.8rem;
+}
+
+.mini-etiket {
+    display: inline-block;
+    margin: 4px 4px 0 0;
+    padding: 1px 8px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.etiket-engelli { background-color: #D1FAE5; color: #065F46; }
+.etiket-uzaktan { background-color: #DBEAFE; color: #1E40AF; }
+.etiket-yeni    { background-color: #FEF3C7; color: #92400E; }
+
+.islem-hucre {
+    white-space: nowrap;
+}
+
+.bos-satir {
+    text-align: center;
+    font-style: italic;
+}
+
+.ara-baslik {
+    margin-top: 32px;
+}
+
+/* sil ve takipten çıkar düğmeleri (kırmızı çerçeveli) */
+.btn-sil,
+.btn-cikar {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    background-color: transparent;
+    color: #DC2626;
+    border: 1px solid #DC2626;
+}
+
+.btn-sil:hover,
+.btn-cikar:hover {
+    background-color: #DC2626;
+    color: #FFFFFF;
+}
+
+/* takip tablosundaki durum seçimi */
+.durum-sec {
+    width: auto;
+    padding: 6px 10px;
+}
+
+/* renkli durum etiketleri */
+.durum-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.durum-beklemede  { background-color: #E5E7EB; color: #374151; }
+.durum-basvuruldu { background-color: #DBEAFE; color: #1E40AF; }
+.durum-mulakat    { background-color: #FEF3C7; color: #92400E; }
+.durum-kabul      { background-color: #D1FAE5; color: #065F46; }
+.durum-red        { background-color: #FEE2E2; color: #991B1B; }
+
+
+/* ---------- HAFTA 6: telefon görünümü ---------- */
+@media (max-width: 600px) {
+    .form-kutulari div {
+        width: 100%;
+    }
+
+    .tanitim-kart {
+        flex-direction: column;
+    }
+
+    .tanitim-kart img,
+    .tanitim-kart.kucuk img {
+        width: 100%;
+        height: 160px;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .tanitim-yazi,
+    .tanitim-kart.kucuk p {
+        padding: 0 16px 16px 16px;
+    }
+}
+
+
+/* ---------- HAFTA 6: karanlık mod ---------- */
+body.karanlik .btn-sil,
+body.karanlik .btn-cikar {
+    color: #F87171;
+    border-color: #F87171;
+}
